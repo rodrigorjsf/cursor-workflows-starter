@@ -28,7 +28,7 @@
     "docs:config": "tsx scripts/config-reference.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.13.0",
+    "@types/node": "^22.20.7",
     "@types/semver": "^7.8.0",
     "@typescript/typescript6": "^6.0.2",
     "typescript": "^7.0.2"
