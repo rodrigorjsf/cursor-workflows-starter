@@ -38,7 +38,7 @@ jobs:
       # A change to the book or the root guides alone: no package reads them, so only the repo-level tests run (links,
       # index, ADRs, guides), and only on 22.x, because Markdown does not change with the Node version. The other
       # versions skip every step and still report, so each required check `test (<version>)` passes.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.scope.outputs.docs_only != 'true' || matrix.node-version == '22.x'
         with:
           node-version: ${{ matrix.node-version }}
@@ -81,7 +81,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: git diff --name-only HEAD^1 HEAD | scripts/ci-scope.sh >> "$GITHUB_OUTPUT"
       # No Markdown, no checker and no workflow change: nothing to render. The steps skip and the required check passes.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.scope.outputs.markdown != 'false'
         with:
           node-version: 22.x
